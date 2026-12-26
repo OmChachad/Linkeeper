@@ -205,7 +205,7 @@ struct AddFolderView: View {
     }
     
     func addFolder() {
-        if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+        if #available(iOS 16.0, macOS 13.0, visionOS 1.0, *) {
             Task { @MainActor in
                 let intent = AddFolder(
                     folderTitle: title,
@@ -217,7 +217,9 @@ struct AddFolderView: View {
                     FoldersManager.shared.findFolder(withId: folder.id).parentFolder = parentFolder
                     try? moc.save()
                 }
-                await LinkeeperIntentDonations.donate(intent, result: result)
+                if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+                    await LinkeeperIntentDonations.donate(intent, result: result)
+                }
                 completionAction(true)
                 dismiss()
             }

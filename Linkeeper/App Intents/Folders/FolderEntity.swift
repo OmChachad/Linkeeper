@@ -12,7 +12,7 @@ import CoreSpotlight
 import SwiftUI
 import UniformTypeIdentifiers
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 struct FolderEntity: Identifiable, Hashable, Equatable, AppEntity {
   
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Folder")
@@ -88,7 +88,7 @@ extension FolderEntity: IndexedEntity {
     }
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 extension FolderEntity {
     
     // Hashable conformance
@@ -103,7 +103,7 @@ extension FolderEntity {
     
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 struct IntentsFolderQuery: EntityPropertyQuery {
 
     // Find Folders by ID
@@ -179,7 +179,7 @@ struct IntentsFolderQuery: EntityPropertyQuery {
     }
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 extension Folder {
     func toEntity() -> FolderEntity {
         FolderEntity(
@@ -194,7 +194,7 @@ extension Folder {
     }
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 extension [Folder] {
     func toEntity() -> [FolderEntity] {
         self.compactMap { $0.id == nil ? nil : $0.toEntity() }

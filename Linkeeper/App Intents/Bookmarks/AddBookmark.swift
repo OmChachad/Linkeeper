@@ -7,7 +7,7 @@
 
 import AppIntents
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
 struct AddBookmark: AppIntent, PredictableIntent {
     static var title: LocalizedStringResource = "Add Bookmark"
     

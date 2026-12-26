@@ -351,7 +351,7 @@ struct AddBookmarkView: View {
         }
         
         Task { @MainActor in
-            if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+            if #available(iOS 16.0, macOS 13.0, visionOS 1.0, *) {
                 let intent = AddBookmark(
                     bookmarkTitle: title,
                     url: URL(string: sanitisedURL)!,
@@ -359,7 +359,9 @@ struct AddBookmarkView: View {
                     folder: folder?.toEntity()
                 )
                 let result = try! await intent.perform()
-                await LinkeeperIntentDonations.donate(intent, result: result)
+                if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+                    await LinkeeperIntentDonations.donate(intent, result: result)
+                }
             } else {
                 BookmarksManager.shared.addBookmark(title: title, url: sanitisedURL, host: URL(string: url)!.host ?? url, notes: notes, folder: folder)
             }
