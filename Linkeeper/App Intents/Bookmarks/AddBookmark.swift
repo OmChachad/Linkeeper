@@ -135,25 +135,27 @@ struct AddBookmark: AppIntent, PredictableIntent {
             folder: targetFolder
         )
         reloadAllWidgets()
-        let bookmarkEntity = bookmark.toEntity()
-        let targetFolderID = targetFolder?.id
+        var bookmarkEntity = bookmark.toEntity()
+        let bookmarkID = bookmarkEntity.id
         SpotlightIndexer.shared.scheduleBookmarkUpdate(
-            bookmarkEntity.id,
-            inFolder: targetFolderID
+            bookmarkID,
+            inFolder: targetFolder?.id
         )
 
         if autoTitle {
-            Task { @MainActor in
-                let didUpdateTitle = await BookmarksManager.shared.enrichGeneratedTitle(
-                    for: bookmarkEntity.id,
-                    from: url,
-                    replacing: fallbackTitle
-                )
+            let didUpdateTitle = await BookmarksManager.shared.enrichGeneratedTitle(
+                for: bookmarkID,
+                from: url,
+                replacing: fallbackTitle
+            )
 
+            // Return the saved title so downstream Shortcut actions see it.
+            if let savedBookmark = BookmarksManager.shared.bookmark(withID: bookmarkID) {
+                bookmarkEntity = savedBookmark.toEntity()
                 if didUpdateTitle {
                     SpotlightIndexer.shared.scheduleBookmarkUpdate(
-                        bookmarkEntity.id,
-                        inFolder: targetFolderID
+                        bookmarkID,
+                        inFolder: savedBookmark.folder?.id
                     )
                     reloadAllWidgets()
                 }
@@ -172,7 +174,7 @@ struct AddBookmark: AppIntent, PredictableIntent {
         )
     }
 
-    /// A useful title that doesn't require network access or delay Siri.
+    /// A title to save immediately while the webpage title loads.
     private var titleFromURL: String {
         guard let host = url.host, !host.isEmpty else {
             return url.absoluteString
