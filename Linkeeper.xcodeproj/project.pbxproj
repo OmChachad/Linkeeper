@@ -509,6 +509,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C2731D332D4289930046E098 /* Apple Intelligence Domains */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Apple Intelligence Domains"; sourceTree = "<group>"; };
+		C2D0DE010000000000000001 /* Deprecated Intents */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Deprecated Intents"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -695,6 +696,7 @@
 				C2D0B88C3036E3A700E1D3FD /* LinkeeperIntentDonations.swift */,
 				C266E78C2A25D4A0009CBD96 /* Bookmarks */,
 				C266E78D2A25D4C7009CBD96 /* Folders */,
+				C2D0DE010000000000000001 /* Deprecated Intents */,
 			);
 			path = "App Intents";
 			sourceTree = "<group>";
@@ -1040,6 +1042,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C2731D332D4289930046E098 /* Apple Intelligence Domains */,
+				C2D0DE010000000000000001 /* Deprecated Intents */,
 			);
 			name = Linkeeper;
 			packageProductDependencies = (
