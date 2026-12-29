@@ -128,6 +128,7 @@
 		C27AF1172B4809B900C4D9A4 /* SortMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF1162B4809B900C4D9A4 /* SortMethod.swift */; };
 		C27AF1192B4809DA00C4D9A4 /* SortDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF1182B4809DA00C4D9A4 /* SortDirection.swift */; };
 		C27BB9CB2B32FF6100ACA0EA /* DeleteBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */; };
+		2EF330A3554B429189D5BBD6 /* DeleteBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */; };
 		C27BB9CC2B32FF6100ACA0EA /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C27BB9CD2B32FF6100ACA0EA /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
 		C27BB9CE2B32FF6100ACA0EA /* MoveBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B32A2501FE00535807 /* MoveBookmarks.swift */; };
@@ -141,6 +142,7 @@
 		C281D9732A23E8B300535807 /* FoldersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9722A23E8B300535807 /* FoldersManager.swift */; };
 		C281D9752A24B81E00535807 /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C281D9B22A24EDEC00535807 /* DeleteBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */; };
+		E3C20D3C0ECC410FB26D722D /* DeleteBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */; };
 		C281D9B42A2501FE00535807 /* MoveBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B32A2501FE00535807 /* MoveBookmarks.swift */; };
 		C281D9B62A2512F900535807 /* FavoriteToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B52A2512F900535807 /* FavoriteToggle.swift */; };
 		C281D9B82A25277A00535807 /* DeleteFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B72A25277A00535807 /* DeleteFolder.swift */; };
@@ -185,6 +187,7 @@
 		C28D187E2B41A20B0033C979 /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C28D187F2B41A20B0033C979 /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
 		C28D18802B41A20B0033C979 /* DeleteBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */; };
+		03CF528A7A7B44C68F28DCBA /* DeleteBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */; };
 		C28D18812B41A20B0033C979 /* FavoriteToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B52A2512F900535807 /* FavoriteToggle.swift */; };
 		C28D18822B41A20B0033C979 /* MoveBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B32A2501FE00535807 /* MoveBookmarks.swift */; };
 		C28D18852B41A2100033C979 /* AddFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B92A2534E100535807 /* AddFolder.swift */; };
@@ -415,6 +418,7 @@
 		C281D9722A23E8B300535807 /* FoldersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersManager.swift; sourceTree = "<group>"; };
 		C281D9742A24B81E00535807 /* AddBookmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBookmark.swift; sourceTree = "<group>"; };
 		C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteBookmark.swift; sourceTree = "<group>"; };
+		2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteBookmarks.swift; sourceTree = "<group>"; };
 		C281D9B32A2501FE00535807 /* MoveBookmarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveBookmarks.swift; sourceTree = "<group>"; };
 		C281D9B52A2512F900535807 /* FavoriteToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteToggle.swift; sourceTree = "<group>"; };
 		C281D9B72A25277A00535807 /* DeleteFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteFolder.swift; sourceTree = "<group>"; };
@@ -509,7 +513,6 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C2731D332D4289930046E098 /* Apple Intelligence Domains */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Apple Intelligence Domains"; sourceTree = "<group>"; };
-		C2D0DE010000000000000001 /* Deprecated Intents */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "Deprecated Intents"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -558,6 +561,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C2D0DE010000000000000001 /* Deprecated Intents */ = {
+			isa = PBXGroup;
+			children = (
+				C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */,
+			);
+			path = "Deprecated Intents";
+			sourceTree = "<group>";
+		};
 		C2052BE02B34688500185D29 /* BookmarksWidget */ = {
 			isa = PBXGroup;
 			children = (
@@ -670,7 +681,7 @@
 				C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */,
 				C2CB72C33035DE7D008BEEC4 /* OpenBookmarkIntent.swift */,
 				C281D9742A24B81E00535807 /* AddBookmark.swift */,
-				C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */,
+				2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */,
 				C281D9B32A2501FE00535807 /* MoveBookmarks.swift */,
 				C281D9B52A2512F900535807 /* FavoriteToggle.swift */,
 			);
@@ -1042,7 +1053,6 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C2731D332D4289930046E098 /* Apple Intelligence Domains */,
-				C2D0DE010000000000000001 /* Deprecated Intents */,
 			);
 			name = Linkeeper;
 			packageProductDependencies = (
@@ -1206,6 +1216,7 @@
 				C2EC30CD2EF9A9A700C935AD /* isLiquidGlass.swift in Sources */,
 				C28D18932B43193F0033C979 /* SmallWidgetView.swift in Sources */,
 				C28D18802B41A20B0033C979 /* DeleteBookmark.swift in Sources */,
+				03CF528A7A7B44C68F28DCBA /* DeleteBookmarks.swift in Sources */,
 				C28D188A2B425FAE0033C979 /* Bookmark.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1314,6 +1325,7 @@
 				C2A14A4C2A602549003A5308 /* String.swift in Sources */,
 				C2A14A2E2A601C24003A5308 /* ShareViewController.swift in Sources */,
 				C27BB9CB2B32FF6100ACA0EA /* DeleteBookmark.swift in Sources */,
+				2EF330A3554B429189D5BBD6 /* DeleteBookmarks.swift in Sources */,
 				C2A14A472A6024C4003A5308 /* BookmarkDropItem.swift in Sources */,
 				C27BB9CE2B32FF6100ACA0EA /* MoveBookmarks.swift in Sources */,
 				C22268A52B4A7DAF00D88123 /* EditState.swift in Sources */,
@@ -1429,6 +1441,7 @@
 				C24DF57E283E7185003C9692 /* Folder+CoreDataClass.swift in Sources */,
 				C23EC8EE283E5E71009D0670 /* Linkeeper.xcdatamodeld in Sources */,
 				C281D9B22A24EDEC00535807 /* DeleteBookmark.swift in Sources */,
+				E3C20D3C0ECC410FB26D722D /* DeleteBookmarks.swift in Sources */,
 				C2D5A7172BEFAF89002FE87E /* TipRequestView.swift in Sources */,
 				C2EC30D42EFA6D9D00C935AD /* WebViewModel.swift in Sources */,
 				C2EC30D52EFA6D9D00C935AD /* InAppBrowserView.swift in Sources */,

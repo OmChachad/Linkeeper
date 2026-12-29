@@ -138,13 +138,50 @@ class BookmarksManager {
     func deleteBookmark(_ bookmark: Bookmark) {
         let bookmarkID = bookmark.id
         context.delete(bookmark)
-        
-        let cacheManager = CacheManager.instance
-        cacheManager.remove(for: bookmark)
-        
         saveContext()
 
-        if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *), let bookmarkID {
+        if let bookmarkID {
+            removeDeletedBookmarkData(id: bookmarkID)
+        }
+    }
+
+    /// Deletes the selected bookmarks in one transaction.
+    /// - Returns: The deleted bookmark IDs and the IDs of their former containing folders.
+    @available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
+    @MainActor
+    func deleteBookmarksAndSave(_ namesByID: [UUID: String]) async throws -> (
+        deletedBookmarkIDs: Set<UUID>,
+        affectedFolderIDs: Set<UUID>
+    ) {
+        let bookmarkIDs = Set(namesByID.keys)
+        let deletionContext = DataController.shared.persistentCloudKitContainer.newBackgroundContext()
+        let affectedFolderIDs = try await deletionContext.perform {
+            let request: NSFetchRequest<Bookmark> = Bookmark.fetchRequest()
+            request.predicate = NSPredicate(format: "id IN %@", Array(bookmarkIDs) as NSArray)
+            let bookmarks = try deletionContext.fetch(request)
+            let foundIDs = Set(bookmarks.compactMap(\.id))
+            if let missingID = bookmarkIDs.subtracting(foundIDs).first, let name = namesByID[missingID] {
+                throw CustomError.message("The bookmark \"\(name)\" no longer exists.")
+            }
+
+            let folderIDs = Set(bookmarks.compactMap { $0.folder?.id })
+            for bookmark in bookmarks {
+                deletionContext.delete(bookmark)
+            }
+            try deletionContext.save()
+            return folderIDs
+        }
+
+        for bookmarkID in bookmarkIDs {
+            removeDeletedBookmarkData(id: bookmarkID)
+        }
+        return (deletedBookmarkIDs: bookmarkIDs, affectedFolderIDs: affectedFolderIDs)
+    }
+
+    private func removeDeletedBookmarkData(id bookmarkID: UUID) {
+        CacheManager.instance.remove(id: bookmarkID)
+
+        if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
             Task {
                 await LinkeeperIntentDonations.removeDonations(
                     for: LinkeeperBookmarkEntity.self,

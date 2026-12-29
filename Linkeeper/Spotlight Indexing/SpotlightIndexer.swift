@@ -171,6 +171,15 @@ final class SpotlightIndexer: NSObject, CSSearchableIndexDelegate {
         scheduleIncrementalSynchronization()
     }
 
+    /// Queues removal of saved deletions and refreshes their former folders.
+    func scheduleBookmarkRemoval(_ bookmarkIDs: Set<UUID>, affectedFolderIDs: Set<UUID>) {
+        var changes = PendingChanges()
+        changes.bookmarkDeletes = bookmarkIDs
+        changes.folderUpserts = affectedFolderIDs
+        pendingChanges.merge(changes)
+        scheduleIncrementalSynchronization()
+    }
+
     nonisolated func searchableIndex(
         _ searchableIndex: CSSearchableIndex,
         reindexAllSearchableItemsWithAcknowledgementHandler acknowledgementHandler: @escaping () -> Void
