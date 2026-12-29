@@ -184,16 +184,3 @@ struct AddBookmark: AppIntent, PredictableIntent {
     }
     
 }
-
-@available(iOS 16.0, macOS 13.0, *)
-enum CustomError: Swift.Error, CustomLocalizedStringResourceConvertible {
-    case general
-    case message(_ message: String)
-
-    var localizedStringResource: LocalizedStringResource {
-        switch self {
-        case let .message(message): return "\(message)"
-        case .general: return "Linkeeper couldn't complete this action."
-        }
-    }
-}

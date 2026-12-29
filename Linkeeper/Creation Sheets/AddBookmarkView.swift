@@ -44,6 +44,7 @@ struct AddBookmarkView: View {
     @State private var askForTitle = false
     @State private var isLoading = false
     @State private var showFolderPopover = false
+    @State private var saveFailed = false
     
     var isValidURL: Bool {
         if URL(string: url)?.sanitise != nil {
@@ -82,6 +83,9 @@ struct AddBookmarkView: View {
         }
         .sheet(isPresented: $addingNewFolder) {
             AddFolderView()
+        }
+        .alert("Couldn’t Save Bookmark", isPresented: $saveFailed) {
+            Button("OK", role: .cancel) {}
         }
         .onChange(of: url) { newURL in
             if autoFetchTitles {
@@ -345,32 +349,60 @@ struct AddBookmarkView: View {
     }
     
     func addBookmark() {
-        var sanitisedURL = URL(string: url)?.sanitise.absoluteString ?? url
-        if removeTrackingParameters && !sanitisedURL.contains("youtube.com/watch") {
-            sanitisedURL = sanitisedURL.components(separatedBy: "?").first ?? sanitisedURL
+        guard let bookmarkURL = URL(string: url)?.sanitise else {
+            saveFailed = true
+            return
         }
-        
+
         Task { @MainActor in
-            if #available(iOS 16.0, macOS 13.0, visionOS 1.0, *) {
-                let intent = AddBookmark(
-                    bookmarkTitle: title,
-                    url: URL(string: sanitisedURL)!,
-                    notes: notes,
-                    folder: folder?.toEntity()
-                )
-                let result = try! await intent.perform()
-                if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
-                    await LinkeeperIntentDonations.donate(intent, result: result)
-                }
-            } else {
-                BookmarksManager.shared.addBookmark(title: title, url: sanitisedURL, host: URL(string: url)!.host ?? url, notes: notes, folder: folder)
+            do {
+                try await saveBookmark(url: bookmarkURL)
+            } catch {
+                saveFailed = true
+                return
             }
 
             dismiss()
             completionAction(true)
         }
     }
-    
+
+    @MainActor
+    private func saveBookmark(url: URL) async throws {
+        #if LINKEEPER_APP
+        if #available(iOS 16.0, macOS 13.0, visionOS 1.0, *) {
+            try await saveWithIntent(url: url)
+            return
+        }
+        #endif
+
+        let indexer = SpotlightIndexer.shared
+        indexer.observeCurrentStore()
+        let bookmark = try BookmarksManager.shared.addBookmarkAndSave(
+            title: title,
+            url: url.absoluteString,
+            host: url.host ?? url.absoluteString,
+            notes: notes,
+            folder: folder
+        )
+        if let id = bookmark.id {
+            indexer.scheduleBookmarkUpdate(id, inFolder: folder?.id)
+        }
+        reloadAllWidgets()
+    }
+
+    #if LINKEEPER_APP
+    @available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
+    @MainActor
+    private func saveWithIntent(url: URL) async throws {
+        let intent = AddBookmark(bookmarkTitle: title, url: url, notes: notes, folder: folder?.toEntity())
+        let result = try await intent.perform()
+        if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+            await LinkeeperIntentDonations.donate(intent, result: result)
+        }
+    }
+    #endif
+
     func folderPickerItem(for folder: Folder) -> some View {
         HStack {
             Image(systemName: folder.wrappedSymbol)
