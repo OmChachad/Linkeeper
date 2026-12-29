@@ -54,27 +54,21 @@ class FoldersManager {
     }
 
     func findFolder(withId id: UUID) -> Folder {
-        let request: NSFetchRequest<Folder> = Folder.fetchRequest()
-        request.fetchLimit = 1
-        request.predicate = NSPredicate(format: "id = %@", id as CVarArg)
-
-        guard let foundFolder = try? context.fetch(request).first else {
+        guard let foundFolder = folder(withID: id) else {
             fatalError("Could not find bookmark with ID")
         }
-        
         return foundFolder
     }
-    
-    func doesExist(withId id: UUID) -> Bool {
+
+    func folder(withID id: UUID) -> Folder? {
         let request: NSFetchRequest<Folder> = Folder.fetchRequest()
         request.fetchLimit = 1
         request.predicate = NSPredicate(format: "id = %@", id as CVarArg)
-        
-        guard (try? context.fetch(request).first) != nil else {
-            return false
-        }
-        
-        return true
+        return try? context.fetch(request).first
+    }
+
+    func doesExist(withId id: UUID) -> Bool {
+        folder(withID: id) != nil
     }
     
     enum DeletionAction {

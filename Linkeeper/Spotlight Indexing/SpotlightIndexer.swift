@@ -159,12 +159,15 @@ final class SpotlightIndexer: NSObject, CSSearchableIndexDelegate {
     }
 
     /// Schedules an incremental Spotlight update without delaying the caller.
-    func scheduleBookmarkUpdate(_ bookmarkID: UUID, inFolder folderID: UUID? = nil) {
+    func scheduleBookmarkUpdate(_ bookmarkID: UUID, inFolder folderID: UUID? = nil, previousFolderID: UUID? = nil) {
         var changes = PendingChanges()
         changes.bookmarkUpserts.insert(bookmarkID)
 
         if let folderID {
             changes.folderUpserts.insert(folderID)
+        }
+        if let previousFolderID {
+            changes.folderUpserts.insert(previousFolderID)
         }
 
         pendingChanges.merge(changes)
