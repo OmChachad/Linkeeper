@@ -27,7 +27,7 @@ struct OpenBookmarkIntent: OpenIntent, PredictableIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult {
         #if os(iOS)
         if #unavailable(iOS 26.0) {
             navigationModel.open(.bookmark, id: target.id)
@@ -36,7 +36,7 @@ struct OpenBookmarkIntent: OpenIntent, PredictableIntent {
         navigationModel.open(.bookmark, id: target.id)
         #endif
 
-        return .result(dialog: "Opening \(target.name).")
+        return .result()
     }
 }
 
