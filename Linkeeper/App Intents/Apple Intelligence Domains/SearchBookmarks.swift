@@ -8,13 +8,18 @@ import AppIntents
 /// Handles system-wide requests to search Linkeeper and opens the results in
 /// the app's existing All Bookmarks search UI.
 @available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
-// TODO(OS 27 SDK): Rename this schema to `.system.searchInApp` and migrate
-// `@AssistantIntent` to `@AppIntent` when Linkeeper adopts the OS 27 SDK.
 @AssistantIntent(schema: .system.search)
-struct SearchBookmarksIntent {
+struct SearchBookmarksIntent: AppIntent {
     static var searchScopes: [StringSearchScope] = [.general]
 
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    static var allowedExecutionTargets: IntentExecutionTargets { .main }
+
     var criteria: StringSearchCriteria
+
+    var searchTerm: String {
+        criteria.term.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     @Dependency private var navigationModel: SpotlightNavigationModel
 
@@ -26,9 +31,19 @@ struct SearchBookmarksIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        let query = criteria.term.trimmingCharacters(in: .whitespacesAndNewlines)
-        navigationModel.showBookmarkSearchResults(for: query)
+        #if os(iOS)
+        if #unavailable(iOS 26.0) {
+            navigationModel.showBookmarkSearchResults(for: searchTerm)
+        }
+        #else
+        navigationModel.showBookmarkSearchResults(for: searchTerm)
+        #endif
 
-        return .result(dialog: "Searching Linkeeper for \(query).")
+        return .result()
     }
 }
+
+#if os(iOS)
+@available(iOS 26.0, *)
+extension SearchBookmarksIntent: TargetContentProvidingIntent {}
+#endif

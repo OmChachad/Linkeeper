@@ -38,8 +38,6 @@ final class SpotlightNavigationModel: ObservableObject {
     }
 
     func showBookmarkSearchResults(for query: String) {
-        bookmarkSearchDestination = BookmarkSearchDestination(
-            query: query.trimmingCharacters(in: .whitespacesAndNewlines)
-        )
+        bookmarkSearchDestination = BookmarkSearchDestination(query: query)
     }
 }

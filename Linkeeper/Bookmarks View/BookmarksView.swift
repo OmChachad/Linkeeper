@@ -13,7 +13,7 @@ struct BookmarksView: View {
     @Environment(\.managedObjectContext) var moc
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.openURL) var openURL
-    @StateObject private var intentNavigationModel = SpotlightNavigationModel.shared
+    @Environment(\.scenePhase) private var scenePhase
     
     // CoreData FetchRequests
     @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Bookmark.date, ascending: true)]) var bookmarks: FetchedResults<Bookmark>
@@ -37,6 +37,9 @@ struct BookmarksView: View {
     @State var editState: EditMode = .inactive
     @State private var addingBookmark = false
     @State private var searchText = ""
+    @State private var isSearchPresented = false
+    @State private var pendingSearchFocus = false
+    @FocusState private var isSearchFocused: Bool
     
     @State private var isCommandKeyPressed = false
     
@@ -84,8 +87,9 @@ struct BookmarksView: View {
     
     init() {}
 
-    init(initialSearchText: String) {
+    init(initialSearchText: String, focusSearchOnArrival: Bool) {
         _searchText = State(initialValue: initialSearchText)
+        _pendingSearchFocus = State(initialValue: focusSearchOnArrival)
     }
     
     init(folder: Folder) {
@@ -101,8 +105,7 @@ struct BookmarksView: View {
         self.favorites = onlyFavorites
     }
     
-    var body: some View {
-     //   let _ = Self._printChanges()
+    private var bookmarkResults: some View {
         Group {
             if !searchText.isEmpty && filteredBookmarks.isEmpty {
                 Text("No results found for **\"\(searchText)\"**")
@@ -133,11 +136,36 @@ struct BookmarksView: View {
             }
         
         }
-        .searchable(
-            text: $searchText,
-            placement: searchFieldPlacement,
-            prompt: "Find a bookmark..."
-        )
+    }
+
+    @ViewBuilder
+    private var searchableResults: some View {
+        if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+            bookmarkResults
+                .searchable(
+                    text: $searchText,
+                    isPresented: $isSearchPresented,
+                    placement: searchFieldPlacement,
+                    prompt: "Find a bookmark..."
+                )
+                .searchFocused($isSearchFocused)
+                .task(id: scenePhase) {
+                    guard pendingSearchFocus, scenePhase == .active else { return }
+                    pendingSearchFocus = false
+                    isSearchPresented = true
+                    isSearchFocused = true
+                }
+        } else {
+            bookmarkResults.searchable(
+                text: $searchText,
+                placement: searchFieldPlacement,
+                prompt: "Find a bookmark..."
+            )
+        }
+    }
+
+    var body: some View {
+        searchableResults
         .userActivity(
             "org.starlightapps.Linkeeper.viewing-folder",
             element: folder?.id
@@ -150,10 +178,6 @@ struct BookmarksView: View {
                     identifier: folderID
                 )
             }
-        }
-        .onReceive(intentNavigationModel.$bookmarkSearchDestination.compactMap { $0 }) { destination in
-            guard folder == nil, favorites != true else { return }
-            searchText = destination.query
         }
         .contentUnavailabilityView(isUnavailable: favorites != true ? (bookmarks.isEmpty && subFolders.isEmpty) : bookmarks.isEmpty, unavailabilityView: noBookmarksView)
         .bookmarkDetails(
