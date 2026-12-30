@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7262F7A130E4004101D66821 /* AgeAssurance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7262F7A230E4004101D66821 /* AgeAssurance.swift */; };
 		C2052BDD2B34688500185D29 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2052BDC2B34688500185D29 /* WidgetKit.framework */; };
 		C2052BDF2B34688500185D29 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2052BDE2B34688500185D29 /* SwiftUI.framework */; };
 		C2052BE22B34688500185D29 /* BookmarksWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2052BE12B34688500185D29 /* BookmarksWidgetBundle.swift */; };
@@ -345,6 +346,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		7262F7A230E4004101D66821 /* AgeAssurance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgeAssurance.swift; sourceTree = "<group>"; };
+		7262F7A330E4004101D66821 /* Linkeeper-visionOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Linkeeper-visionOS.entitlements"; sourceTree = "<group>"; };
 		C2052BDB2B34688500185D29 /* BookmarksWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BookmarksWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2052BDC2B34688500185D29 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		C2052BDE2B34688500185D29 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -842,8 +845,10 @@
 			isa = PBXGroup;
 			children = (
 				C2EEA52D2A082C2F00333E25 /* Linkeeper.entitlements */,
+				7262F7A330E4004101D66821 /* Linkeeper-visionOS.entitlements */,
 				C29920052857257C00636E7F /* Info.plist */,
 				C2C8DC3D28171D93000F4AEB /* LinkeeperApp.swift */,
+				7262F7A230E4004101D66821 /* AgeAssurance.swift */,
 				C23D41042D730F33009C17B0 /* AppDelegate (iOS, visionOS).swift */,
 				C2CCDC8A2D74781F00D91A08 /* AppDelegate (Mac).swift */,
 				C2D5A7162BEFAF89002FE87E /* TipRequestView.swift */,
@@ -1409,6 +1414,7 @@
 				C2D5A7172BEFAF89002FE87E /* TipRequestView.swift in Sources */,
 				C2EC30D42EFA6D9D00C935AD /* WebViewModel.swift in Sources */,
 				C2EC30D52EFA6D9D00C935AD /* InAppBrowserView.swift in Sources */,
+				7262F7A130E4004101D66821 /* AgeAssurance.swift in Sources */,
 				C2EC30D62EFA6D9D00C935AD /* WebViewWrapper.swift in Sources */,
 				C2EECC322A2FA97400FC75DC /* AppShortcuts Provider.swift in Sources */,
 				C2DC75792CFE1E940093E40B /* VariableBlurView.swift in Sources */,
@@ -1900,6 +1906,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Linkeeper/Linkeeper.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=xr*]" = "Linkeeper/Linkeeper-visionOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_ASSET_PATHS = "\"Linkeeper/Preview Content\"";
@@ -1941,6 +1948,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Linkeeper/Linkeeper.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=xr*]" = "Linkeeper/Linkeeper-visionOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_ASSET_PATHS = "\"Linkeeper/Preview Content\"";

@@ -21,6 +21,7 @@ struct LinkeeperApp: App {
     #endif
     
     @StateObject private var dataController = DataController.shared
+    @State private var browserAccess = InAppBrowserAccess.initial
     @AppStorage("showIntroduction") var showIntroduction = true
     @AppStorage("showWhatsNewv3.3") var showWhatsNew = true
     
@@ -38,6 +39,8 @@ struct LinkeeperApp: App {
         WindowGroup("Linkeeper") {
             ContentView()
                 .environment(\.managedObjectContext, dataController.persistentCloudKitContainer.viewContext)
+                .environment(\.allowsInAppBrowsing, browserAccess.allowsInAppBrowsing)
+                .modifier(AgeAssuranceModifier(browserAccess: $browserAccess))
                 .sheet(isPresented: $showIntroduction, onDismiss: {
                     showIntroduction = false
                 }, content: IntroductionView.init)
@@ -81,6 +84,7 @@ struct LinkeeperApp: App {
         #if os(macOS)
         Settings {
             SettingsView()
+                .environment(\.allowsInAppBrowsing, browserAccess.allowsInAppBrowsing)
                 .frame(idealWidth: 500)
         }
         #endif
