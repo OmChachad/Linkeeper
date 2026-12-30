@@ -25,7 +25,7 @@ struct OpenFolderIntent: OpenIntent, PredictableIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult {
         #if os(iOS)
         if #unavailable(iOS 26.0) {
             navigationModel.open(.folder, id: target.id)
@@ -34,7 +34,7 @@ struct OpenFolderIntent: OpenIntent, PredictableIntent {
         navigationModel.open(.folder, id: target.id)
         #endif
 
-        return .result(dialog: "Opening \(target.title).")
+        return .result()
     }
 }
 
