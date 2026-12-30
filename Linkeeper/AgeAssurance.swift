@@ -30,11 +30,15 @@ extension EnvironmentValues {
 
 struct AgeAssuranceModifier: ViewModifier {
     @Binding var browserAccess: InAppBrowserAccess
+    let canRequestAgeRange: Bool
 
     func body(content: Content) -> some View {
         #if canImport(DeclaredAgeRange) && (os(iOS) || os(macOS))
         if #available(iOS 26.4, macOS 26.4, *) {
-            content.modifier(RequiredAgeRangeModifier(browserAccess: $browserAccess))
+            content.modifier(RequiredAgeRangeModifier(
+                browserAccess: $browserAccess,
+                canRequestAgeRange: canRequestAgeRange
+            ))
         } else {
             content
         }
@@ -50,10 +54,11 @@ private struct RequiredAgeRangeModifier: ViewModifier {
     @Environment(\.requestAgeRange) private var requestAgeRange
     @Environment(\.scenePhase) private var scenePhase
     @Binding var browserAccess: InAppBrowserAccess
+    let canRequestAgeRange: Bool
 
     func body(content: Content) -> some View {
-        content.onChange(of: scenePhase, initial: true) {
-            guard scenePhase == .active, browserAccess == .pending else { return }
+        content.onChange(of: canRequestAgeRange && scenePhase == .active, initial: true) { _, canStart in
+            guard canStart, browserAccess == .pending else { return }
 
             // Share one request across all windows for this launch.
             browserAccess = .checking
