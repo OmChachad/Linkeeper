@@ -12,12 +12,8 @@ import AppIntents
 struct OpenBookmarkIntent: OpenIntent, PredictableIntent {
     static let title: LocalizedStringResource = "Open Bookmark"
 
-    // TODO(iOS 27 SDK): Add
-    // `@available(iOS 27.0, *)`
-    // `static var allowedExecutionTargets: IntentExecutionTargets { .main }`
-    // so the intent is explicitly constrained to Linkeeper's foreground app.
-    // Until iOS 27 is supported, iOS 26 presentation is handled by
-    // `onAppIntentExecution`, and older systems use `SpotlightNavigationModel`.
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    static var allowedExecutionTargets: IntentExecutionTargets { .main }
 
     @Parameter(title: "Bookmark", requestValueDialog: "Which bookmark?")
     var target: LinkeeperBookmarkEntity

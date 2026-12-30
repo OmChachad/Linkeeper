@@ -10,12 +10,8 @@ import AppIntents
 struct OpenFolderIntent: OpenIntent, PredictableIntent {
     static let title: LocalizedStringResource = "Open Folder"
 
-    // TODO(iOS 27 SDK): Add
-    // `@available(iOS 27.0, *)`
-    // `static var allowedExecutionTargets: IntentExecutionTargets { .main }`
-    // so the intent is explicitly constrained to Linkeeper's foreground app.
-    // Until iOS 27 is supported, iOS 26 presentation is handled by
-    // `onAppIntentExecution`, and older systems use `SpotlightNavigationModel`.
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    static var allowedExecutionTargets: IntentExecutionTargets { .main }
 
     @Parameter(title: "Folder", requestValueDialog: "Which folder?")
     var target: FolderEntity
