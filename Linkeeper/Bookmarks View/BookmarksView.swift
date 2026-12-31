@@ -14,6 +14,7 @@ struct BookmarksView: View {
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.openURL) var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.allowsInAppBrowsing) private var allowsInAppBrowsing
     
     // CoreData FetchRequests
     @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Bookmark.date, ascending: true)]) var bookmarks: FetchedResults<Bookmark>
@@ -331,7 +332,7 @@ struct BookmarksView: View {
             if selectedBookmarks.count == 1 && viewOption != .grid {
                 let bookmark = BookmarksManager.shared.findBookmark(withId: selectedBookmarks.first!!)
                 
-                switch(openAction) {
+                switch openAction.resolved(allowsInAppBrowsing: allowsInAppBrowsing) {
                 case .askAndOpen:
                     askingForOpenConfirmation = true
                 case .openDirectly:

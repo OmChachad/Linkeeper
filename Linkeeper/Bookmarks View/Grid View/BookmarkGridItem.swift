@@ -13,6 +13,7 @@ import Shimmer
 struct BookmarkGridItem: View {
     @Environment(\.managedObjectContext) var moc
     @Environment(\.openURL) var openURL
+    @Environment(\.allowsInAppBrowsing) private var allowsInAppBrowsing
     
     @AppStorage("ShadowsEnabled") var shadowsEnabled = true
     @AppStorage("openAction") var openAction: OpenAction = .openInLinkeeper
@@ -201,7 +202,7 @@ struct BookmarkGridItem: View {
     }
     
     func openBookmark() {
-        switch(openAction) {
+        switch openAction.resolved(allowsInAppBrowsing: allowsInAppBrowsing) {
         case .askAndOpen:
             presentOpenConfirmation = true
         case .openDirectly:

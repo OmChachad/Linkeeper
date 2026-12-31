@@ -10,12 +10,24 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.openURL) var openURL
     @Environment(\.dismiss) var dismiss
+    @Environment(\.allowsInAppBrowsing) private var allowsInAppBrowsing
     
     @AppStorage("ShadowsEnabled") var shadowsEnabled = true
     @AppStorage("removeTrackingParameters", store: SharedUserDefaults) var removeTrackingParameters = false
     @AppStorage("autoFetchTitles", store: SharedUserDefaults) var autoFetchTitles = true
     @AppStorage("openAction") var openAction: OpenAction = .openInLinkeeper
     
+    private var availableOpenActions: [OpenAction] {
+        OpenAction.allCases.filter { allowsInAppBrowsing || $0 != .openInLinkeeper }
+    }
+
+    private var linkOpeningSelection: Binding<OpenAction> {
+        Binding(
+            get: { openAction.resolved(allowsInAppBrowsing: allowsInAppBrowsing) },
+            set: { openAction = $0 }
+        )
+    }
+
     @ObservedObject var storeKit = Store.shared
     
     @State private var showingTipSheet = false
@@ -111,8 +123,8 @@ struct SettingsView: View {
                     Toggle("Automatically fetch titles", isOn: $autoFetchTitles)
                         .toggleStyle(.switch)
                     
-                    Picker("How Links Open", selection: $openAction) {
-                        ForEach(OpenAction.allCases, id: \.self) { action in
+                    Picker("How Links Open", selection: linkOpeningSelection) {
+                        ForEach(availableOpenActions, id: \.self) { action in
                             Label(action.title, systemImage: action.symbol)
                                 .tag(action)
                         }

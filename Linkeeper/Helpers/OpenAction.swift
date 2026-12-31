@@ -9,6 +9,10 @@ import Foundation
 
 enum OpenAction: String, CaseIterable {
     case openInLinkeeper, askAndOpen, openDirectly
+
+    func resolved(allowsInAppBrowsing: Bool) -> Self {
+        self == .openInLinkeeper && !allowsInAppBrowsing ? .openDirectly : self
+    }
     
     var symbol: String {
         switch(self) {
