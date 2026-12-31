@@ -8,7 +8,7 @@
 import Foundation
 import AppIntents
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
 struct FavoriteToggle: AppIntent, PredictableIntent {
     
     // Title of the action in the Shortcuts app
@@ -43,26 +43,38 @@ struct FavoriteToggle: AppIntent, PredictableIntent {
         }
     }
     
+    @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<LinkeeperBookmarkEntity> & ProvidesDialog {
-        if toggleTask == .toggle {
-            bookmark.isFavorited.toggle()
-            BookmarksManager.shared.findBookmark(withId: bookmark.id).isFavorited.toggle()
-        } else {
-            BookmarksManager.shared.findBookmark(withId: bookmark.id).isFavorited = (OnOrOff == .yes ? true : false)
-            bookmark.isFavorited = (OnOrOff == .yes ? true : false)
+        let manager = BookmarksManager.shared
+        guard let storedBookmark = manager.bookmark(withID: bookmark.id) else {
+            throw CustomError.message("The bookmark \"\(bookmark.name)\" no longer exists.")
         }
-        BookmarksManager.shared.saveContext()
-        await SpotlightIndexer.shared.synchronizeCurrentStore()
 
-        if bookmark.isFavorited {
+        let previousStatus = storedBookmark.isFavorited
+        let isFavorited = toggleTask == .toggle ? !previousStatus : OnOrOff == .yes
+        let indexer = SpotlightIndexer.shared
+        indexer.observeCurrentStore()
+
+        storedBookmark.isFavorited = isFavorited
+        do {
+            try manager.saveContextImmediately()
+        } catch {
+            storedBookmark.isFavorited = previousStatus
+            throw error
+        }
+        indexer.scheduleBookmarkUpdate(bookmark.id, inFolder: storedBookmark.folder?.id)
+
+        var updatedBookmark = bookmark
+        updatedBookmark.isFavorited = isFavorited
+        if isFavorited {
             return .result(
-                value: bookmark,
-                dialog: "Added \(bookmark.name) to Favorites."
+                value: updatedBookmark,
+                dialog: "Added \(updatedBookmark.name) to Favorites."
             )
         } else {
             return .result(
-                value: bookmark,
-                dialog: "Removed \(bookmark.name) from Favorites."
+                value: updatedBookmark,
+                dialog: "Removed \(updatedBookmark.name) from Favorites."
             )
         }
     }

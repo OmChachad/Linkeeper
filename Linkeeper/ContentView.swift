@@ -16,6 +16,7 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) var moc
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.openURL) var openURL
+    @Environment(\.scenePhase) private var scenePhase
     
     // CoreData FetchRequests
     @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Folder.index, ascending: true)], predicate: NSPredicate(format: "parentFolder == nil")) var folders: FetchedResults<Folder>
@@ -42,6 +43,9 @@ struct ContentView: View {
     @State private var spotlightBookmark: Bookmark?
     @State private var bookmarkSearchDestination: BookmarkSearchDestination?
     @State private var navigationIdentity = UUID()
+    @State private var prefersCompactDetail = false
+    @State private var wasInForeground = false
+    @State private var shouldFocusBookmarkSearch = false
     
     var spacing: CGFloat { (isMac || isVisionOS) ? 10 : 15 }
     
@@ -60,35 +64,55 @@ struct ContentView: View {
             .foregroundColor(.secondary)
     }
     
+    @available(iOS 16.0, macOS 13.0, *)
+    private var splitSidebar: some View {
+        sideBar
+            .frame(minWidth: 300, idealWidth: 350)
+            .navigationDestination(for: Folder.self) { folder in
+                BookmarksView(folder: folder)
+            }
+    }
+
+    @available(iOS 16.0, macOS 13.0, *)
+    private var splitDetail: some View {
+        NavigationStack {
+            Group {
+                if let bookmarkSearchDestination {
+                    BookmarksView(
+                        initialSearchText: bookmarkSearchDestination.query,
+                        focusSearchOnArrival: shouldFocusBookmarkSearch
+                    )
+                    .id(bookmarkSearchDestination.id)
+                } else if let currentFolder {
+                    BookmarksView(folder: currentFolder)
+                } else {
+                    noFolderSelectedView
+                }
+            }
+            .navigationDestination(for: Folder.self) { folder in
+                BookmarksView(folder: folder)
+            }
+        }
+    }
+
     var body: some View {
         Group {
-            if #available(iOS 16.0, macOS 13.0, *) {
-                NavigationSplitView {
-                    sideBar
-                        .frame(minWidth: 300, idealWidth: 350)
-                        .navigationDestination(for: Folder.self) { folder in
-                            BookmarksView(folder: folder)
-                        }
+            if #available(iOS 17.0, macOS 14.0, visionOS 1.0, *) {
+                NavigationSplitView(preferredCompactColumn: Binding(
+                    get: { prefersCompactDetail ? .detail : .sidebar },
+                    set: { prefersCompactDetail = $0 == .detail }
+                )) {
+                    splitSidebar
                 } detail: {
-                    NavigationStack {
-                        Group {
-                            if let bookmarkSearchDestination {
-                                BookmarksView(
-                                    initialSearchText: bookmarkSearchDestination.query
-                                )
-                                .id(bookmarkSearchDestination.id)
-                            } else if let currentFolder {
-                                BookmarksView(folder: currentFolder)
-                            } else {
-                                noFolderSelectedView
-                            }
-                        }
-                        .navigationDestination(for: Folder.self) { folder in
-                            BookmarksView(folder: folder)
-                        }
-                    }
+                    splitDetail
                 }
                 .id(navigationIdentity)
+            } else if #available(iOS 16.0, macOS 13.0, *) {
+                NavigationSplitView {
+                    splitSidebar
+                } detail: {
+                    splitDetail
+                }
             } else {
                 NavigationView  {
                     sideBar
@@ -102,6 +126,17 @@ struct ContentView: View {
                 #if os(iOS)
                 .stackModeOniPhone()
                 #endif
+            }
+        }
+        .onAppear {
+            if scenePhase == .active {
+                wasInForeground = true
+            }
+        }
+        .onChange(of: scenePhase) { phase in
+            // Siri can temporarily make an already visible scene inactive.
+            if phase != .inactive {
+                wasInForeground = phase == .active
             }
         }
         .sheet(isPresented: $showingSettings, content: SettingsView.init)
@@ -119,6 +154,9 @@ struct ContentView: View {
             },
             openFolder: { id in
                 openSpotlightDestination((.folder, id))
+            },
+            showBookmarkSearch: { query in
+                openBookmarkSearchDestination(BookmarkSearchDestination(query: query))
             }
         ))
         .onReceive(intentNavigationModel.$destination.compactMap { $0 }) { destination in
@@ -128,7 +166,9 @@ struct ContentView: View {
         .onReceive(intentNavigationModel.$bookmarkSearchDestination.compactMap { $0 }) { destination in
             openBookmarkSearchDestination(destination)
             DispatchQueue.main.async {
-                intentNavigationModel.bookmarkSearchDestination = nil
+                if intentNavigationModel.bookmarkSearchDestination?.id == destination.id {
+                    intentNavigationModel.bookmarkSearchDestination = nil
+                }
             }
         }
         .bookmarkDetails(
@@ -157,13 +197,13 @@ struct ContentView: View {
             reOrderIndexes()
         })
         .onChange(of: allBookmarks.count) { _ in
-            if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+            if #available(iOS 16.0, macOS 13.0, visionOS 1.0, *) {
                 LinkeeperShortcuts.updateAppShortcutParameters()
             }
             reloadAllWidgets()
         }
         .onChange(of: folders.count) { _ in
-            if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+            if #available(iOS 16.0, macOS 13.0, visionOS 1.0, *) {
                 LinkeeperShortcuts.updateAppShortcutParameters()
             }
             reloadAllWidgets()
@@ -228,12 +268,14 @@ struct ContentView: View {
 
     /// Opens All Bookmarks and applies the requested search query.
     private func openBookmarkSearchDestination(_ destination: BookmarkSearchDestination) {
+        shouldFocusBookmarkSearch = scenePhase == .background || (scenePhase == .inactive && !wasInForeground)
         spotlightBookmark = nil
         currentFolder = nil
-        showingAllBookmarks = true
+        showingAllBookmarks = false
         showingFavorites = false
         showingPinnedFolder = false
         bookmarkSearchDestination = destination
+        prefersCompactDetail = true
         navigationIdentity = UUID()
     }
     

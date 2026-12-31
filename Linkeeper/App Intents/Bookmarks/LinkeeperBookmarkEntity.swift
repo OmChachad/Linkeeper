@@ -10,9 +10,8 @@ import AppIntents
 import CoreData
 import CoreSpotlight
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
-@AppEntity(schema: .browser.bookmark)
-struct LinkeeperBookmarkEntity: Identifiable, Hashable, Equatable {
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
+struct LinkeeperBookmarkEntity: AppEntity, Identifiable, Hashable, Equatable {
 
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Bookmark")
     typealias DefaultQueryType = IntentsBookmarkQuery
@@ -77,6 +76,12 @@ struct LinkeeperBookmarkEntity: Identifiable, Hashable, Equatable {
     }
 }
 
+// Keep the schema available without raising the base AppEntity deployment target.
+@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+extension LinkeeperBookmarkEntity: AssistantSchemaEntity {
+    static let __appSchemaEntity = "browser.bookmark"
+}
+
 @available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
 extension LinkeeperBookmarkEntity: IndexedEntity {
     /// Metadata Spotlight uses for lexical and on-device semantic search.
@@ -111,7 +116,7 @@ extension LinkeeperBookmarkEntity: IndexedEntity {
 
 
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 extension LinkeeperBookmarkEntity {
     
     // Hashable conformance
@@ -126,7 +131,7 @@ extension LinkeeperBookmarkEntity {
     
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 struct IntentsBookmarkQuery: EntityPropertyQuery {
 
     // Find Bookmarks by ID
@@ -219,7 +224,7 @@ struct IntentsBookmarkQuery: EntityPropertyQuery {
     }
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 extension Bookmark {
     /// Creates the canonical App Entity representation of this bookmark.
     func toEntity() -> LinkeeperBookmarkEntity {
@@ -236,7 +241,7 @@ extension Bookmark {
     }
 }
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, iOSApplicationExtension 18.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, iOSApplicationExtension 16.0, *)
 extension [Bookmark] {
     /// Creates canonical App Entity representations of these bookmarks.
     func toEntity() -> [LinkeeperBookmarkEntity] {

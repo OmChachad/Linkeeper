@@ -42,13 +42,6 @@ enum SpotlightItemIdentifier {
 }
 
 /// Keeps Linkeeper's Core Data entities donated to a named Spotlight index.
-// TODO(iOS 27 SDK): Make `IntentsBookmarkQuery` and `IntentsFolderQuery`
-// conform to `IndexedEntityQuery`, implementing both
-// `reindexEntities(for:indexDescription:)` and
-// `reindexAllEntities(indexDescription:)`. Fetch the requested UUIDs from Core
-// Data and pass the canonical entities through this class's serialized
-// `indexAppEntities` path. Those APIs require iOS 27; once available, they can
-// replace the compatibility `CSSearchableIndexDelegate` callbacks below.
 @MainActor
 final class SpotlightIndexer: NSObject, CSSearchableIndexDelegate {
     /// The app-wide Spotlight indexer.
@@ -159,14 +152,26 @@ final class SpotlightIndexer: NSObject, CSSearchableIndexDelegate {
     }
 
     /// Schedules an incremental Spotlight update without delaying the caller.
-    func scheduleBookmarkUpdate(_ bookmarkID: UUID, inFolder folderID: UUID? = nil) {
+    func scheduleBookmarkUpdate(_ bookmarkID: UUID, inFolder folderID: UUID? = nil, previousFolderID: UUID? = nil) {
         var changes = PendingChanges()
         changes.bookmarkUpserts.insert(bookmarkID)
 
         if let folderID {
             changes.folderUpserts.insert(folderID)
         }
+        if let previousFolderID {
+            changes.folderUpserts.insert(previousFolderID)
+        }
 
+        pendingChanges.merge(changes)
+        scheduleIncrementalSynchronization()
+    }
+
+    /// Queues removal of saved deletions and refreshes their former folders.
+    func scheduleBookmarkRemoval(_ bookmarkIDs: Set<UUID>, affectedFolderIDs: Set<UUID>) {
+        var changes = PendingChanges()
+        changes.bookmarkDeletes = bookmarkIDs
+        changes.folderUpserts = affectedFolderIDs
         pendingChanges.merge(changes)
         scheduleIncrementalSynchronization()
     }
@@ -215,6 +220,55 @@ final class SpotlightIndexer: NSObject, CSSearchableIndexDelegate {
         observeCurrentStore()
         await synchronizeAll()
     }
+
+    #if LINKEEPER_APP
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    fileprivate func reindexBookmarks(_ identifiers: [UUID]?, in indexDescription: CSSearchableIndexDescription) async throws {
+        try await reindexEntities(in: indexDescription) { context in
+            let bookmarks: [Bookmark]
+            if let identifiers {
+                bookmarks = try self.fetchBookmarks(with: Set(identifiers), in: context)
+            } else {
+                bookmarks = try context.fetch(Bookmark.fetchRequest())
+            }
+            try await self.indexBookmarkEntities(self.uniqueBookmarks(bookmarks).toEntity())
+        }
+    }
+
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    fileprivate func reindexFolders(_ identifiers: [UUID]?, in indexDescription: CSSearchableIndexDescription) async throws {
+        try await reindexEntities(in: indexDescription) { context in
+            let folders: [Folder]
+            if let identifiers {
+                folders = try self.fetchFolders(with: Set(identifiers), in: context)
+            } else {
+                folders = try context.fetch(Folder.fetchRequest())
+            }
+            try await self.indexFolderEntities(self.uniqueFolders(folders).toEntity())
+        }
+    }
+
+    @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+    private func reindexEntities(
+        in indexDescription: CSSearchableIndexDescription,
+        _ operation: @escaping @MainActor (NSManagedObjectContext) async throws -> Void
+    ) async throws {
+        // Linkeeper indexes entities in a single protection class.
+        guard CSSearchableIndex.isIndexingAvailable(),
+              indexDescription.protectionClass == nil || indexDescription.protectionClass == index.protectionClass else {
+            return
+        }
+
+        observeCurrentStore()
+        guard let context else {
+            return
+        }
+
+        try await enqueueIndexOperation {
+            try await operation(context)
+        }
+    }
+    #endif
 
     private func performFullSynchronization() async throws {
         guard CSSearchableIndex.isIndexingAvailable(), let context else {
@@ -613,3 +667,27 @@ final class SpotlightIndexer: NSObject, CSSearchableIndexDelegate {
         }
     }
 }
+
+#if LINKEEPER_APP
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+extension IntentsBookmarkQuery: IndexedEntityQuery {
+    func reindexEntities(for identifiers: [UUID], indexDescription: CSSearchableIndexDescription) async throws {
+        try await SpotlightIndexer.shared.reindexBookmarks(identifiers, in: indexDescription)
+    }
+
+    func reindexAllEntities(indexDescription: CSSearchableIndexDescription) async throws {
+        try await SpotlightIndexer.shared.reindexBookmarks(nil, in: indexDescription)
+    }
+}
+
+@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+extension IntentsFolderQuery: IndexedEntityQuery {
+    func reindexEntities(for identifiers: [UUID], indexDescription: CSSearchableIndexDescription) async throws {
+        try await SpotlightIndexer.shared.reindexFolders(identifiers, in: indexDescription)
+    }
+
+    func reindexAllEntities(indexDescription: CSSearchableIndexDescription) async throws {
+        try await SpotlightIndexer.shared.reindexFolders(nil, in: indexDescription)
+    }
+}
+#endif

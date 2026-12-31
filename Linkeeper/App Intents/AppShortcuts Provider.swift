@@ -8,18 +8,22 @@
 import Foundation
 import AppIntents
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
 struct LinkeeperShortcuts: AppShortcutsProvider {
     static var shortcutTileColor: ShortcutTileColor = .purple
     
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: BookmarkURLIntent(),
-            phrases:
-                [
+            phrases: [
                 "Save a link in \(.applicationName)",
                 "Bookmark a website with \(.applicationName)",
-                "Add a bookmark to \(.applicationName)"
+                "Add a bookmark to \(.applicationName)",
+                "Add a \(.applicationName) bookmark",
+                "Create a bookmark in \(.applicationName)",
+                "Create a \(.applicationName) bookmark",
+                "Create a new \(.applicationName) bookmark",
+                "Keep a link in \(.applicationName)"
             ],
             shortTitle: "Save Bookmark",
             systemImageName: "bookmark.fill"
@@ -34,7 +38,7 @@ struct LinkeeperShortcuts: AppShortcutsProvider {
             shortTitle: "Save to Folder",
             systemImageName: "folder.fill.badge.plus"
         )
-        
+
         AppShortcut(
             intent: AddFolder(),
             phrases: ["Create a folder in \(.applicationName)",

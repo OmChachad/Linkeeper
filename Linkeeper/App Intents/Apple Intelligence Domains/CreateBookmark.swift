@@ -8,9 +8,10 @@
 import Foundation
 import AppIntents
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
-@AssistantIntent(schema: .browser.bookmarkURL)
-struct BookmarkURLIntent {
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
+struct BookmarkURLIntent: AppIntent {
+    static let title: LocalizedStringResource = "Save Bookmark"
+
     @Parameter(title: "Title")
     var name: String?
     @Parameter(
@@ -44,4 +45,9 @@ struct BookmarkURLIntent {
             throw error
         }
     }
+}
+
+@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+extension BookmarkURLIntent: AssistantSchemaIntent {
+    static let __assistantSchemaIntent = AssistantSchema(.browser.bookmarkURL)
 }

@@ -7,7 +7,7 @@
 
 import AppIntents
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
 struct AddBookmark: AppIntent, PredictableIntent {
     static var title: LocalizedStringResource = "Add Bookmark"
     
@@ -135,25 +135,27 @@ struct AddBookmark: AppIntent, PredictableIntent {
             folder: targetFolder
         )
         reloadAllWidgets()
-        let bookmarkEntity = bookmark.toEntity()
-        let targetFolderID = targetFolder?.id
+        var bookmarkEntity = bookmark.toEntity()
+        let bookmarkID = bookmarkEntity.id
         SpotlightIndexer.shared.scheduleBookmarkUpdate(
-            bookmarkEntity.id,
-            inFolder: targetFolderID
+            bookmarkID,
+            inFolder: targetFolder?.id
         )
 
         if autoTitle {
-            Task { @MainActor in
-                let didUpdateTitle = await BookmarksManager.shared.enrichGeneratedTitle(
-                    for: bookmarkEntity.id,
-                    from: url,
-                    replacing: fallbackTitle
-                )
+            let didUpdateTitle = await BookmarksManager.shared.enrichGeneratedTitle(
+                for: bookmarkID,
+                from: url,
+                replacing: fallbackTitle
+            )
 
+            // Return the saved title so downstream Shortcut actions see it.
+            if let savedBookmark = BookmarksManager.shared.bookmark(withID: bookmarkID) {
+                bookmarkEntity = savedBookmark.toEntity()
                 if didUpdateTitle {
                     SpotlightIndexer.shared.scheduleBookmarkUpdate(
-                        bookmarkEntity.id,
-                        inFolder: targetFolderID
+                        bookmarkID,
+                        inFolder: savedBookmark.folder?.id
                     )
                     reloadAllWidgets()
                 }
@@ -172,7 +174,7 @@ struct AddBookmark: AppIntent, PredictableIntent {
         )
     }
 
-    /// A useful title that doesn't require network access or delay Siri.
+    /// A title to save immediately while the webpage title loads.
     private var titleFromURL: String {
         guard let host = url.host, !host.isEmpty else {
             return url.absoluteString
@@ -181,17 +183,4 @@ struct AddBookmark: AppIntent, PredictableIntent {
         return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }
     
-}
-
-@available(iOS 16.0, macOS 13.0, *)
-enum CustomError: Swift.Error, CustomLocalizedStringResourceConvertible {
-    case general
-    case message(_ message: String)
-
-    var localizedStringResource: LocalizedStringResource {
-        switch self {
-        case let .message(message): return "\(message)"
-        case .general: return "Linkeeper couldn't complete this action."
-        }
-    }
 }
