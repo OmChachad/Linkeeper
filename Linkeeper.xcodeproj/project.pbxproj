@@ -44,7 +44,6 @@
 		C2120C592B95EF47003FEDF2 /* URL.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29050742A12B7E300817C48 /* URL.swift */; };
 		C2120C5A2B95EF57003FEDF2 /* TextEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29050782A12B81300817C48 /* TextEditor.swift */; };
 		C2120C5B2B95EF63003FEDF2 /* View.swift in Sources */ = {isa = PBXBuildFile; fileRef = C290506E2A12B77100817C48 /* View.swift */; };
-		C2120C5C2B95EF6A003FEDF2 /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C2120C5D2B95EF72003FEDF2 /* Metadata Fetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29B00F02A588B1D0081FEBC /* Metadata Fetcher.swift */; };
 		C2120C5E2B95EF83003FEDF2 /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
 		C2120C5F2B95EF8D003FEDF2 /* AddFolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28B6E6E28193AE20030B6DD /* AddFolderView.swift */; };
@@ -52,7 +51,6 @@
 		C2120C612B95EFA1003FEDF2 /* SymbolOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E3899B2A54978E0085D801 /* SymbolOption.swift */; };
 		C2120C622B95EFBA003FEDF2 /* String.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29050762A12B80300817C48 /* String.swift */; };
 		C2120C632B95EFC7003FEDF2 /* reloadAllWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF0F82B47C03E00C4D9A4 /* reloadAllWidgets.swift */; };
-		C2120C642B95EFCE003FEDF2 /* AddFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B92A2534E100535807 /* AddFolder.swift */; };
 		C2120C652B95EFE1003FEDF2 /* FolderEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9702A23E32D00535807 /* FolderEntity.swift */; };
 		C2120C682B95FB6E003FEDF2 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2120C3C2B95A26E003FEDF2 /* ShareViewController.swift */; };
 		C21B92972A94A8F4001237DD /* CacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C23BDA462840C70E003DD30D /* CacheManager.swift */; };
@@ -127,20 +125,15 @@
 		C27AF1152B48091E00C4D9A4 /* Bool.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF1142B48091E00C4D9A4 /* Bool.swift */; };
 		C27AF1172B4809B900C4D9A4 /* SortMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF1162B4809B900C4D9A4 /* SortMethod.swift */; };
 		C27AF1192B4809DA00C4D9A4 /* SortDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF1182B4809DA00C4D9A4 /* SortDirection.swift */; };
-		C27BB9CB2B32FF6100ACA0EA /* DeleteBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */; };
-		C27BB9CC2B32FF6100ACA0EA /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C27BB9CD2B32FF6100ACA0EA /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
-		C27BB9CE2B32FF6100ACA0EA /* MoveBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B32A2501FE00535807 /* MoveBookmarks.swift */; };
-		C27BB9CF2B32FF6100ACA0EA /* FavoriteToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B52A2512F900535807 /* FavoriteToggle.swift */; };
-		C27BB9D02B32FF6500ACA0EA /* AddFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B92A2534E100535807 /* AddFolder.swift */; };
 		C27BB9D12B32FF6500ACA0EA /* FolderEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9702A23E32D00535807 /* FolderEntity.swift */; };
-		C27BB9D22B32FF6500ACA0EA /* DeleteFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B72A25277A00535807 /* DeleteFolder.swift */; };
 		C281D96D2A23D28200535807 /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
 		C281D96F2A23D4FF00535807 /* BookmarksManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96E2A23D4FF00535807 /* BookmarksManager.swift */; };
 		C281D9712A23E32D00535807 /* FolderEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9702A23E32D00535807 /* FolderEntity.swift */; };
 		C281D9732A23E8B300535807 /* FoldersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9722A23E8B300535807 /* FoldersManager.swift */; };
 		C281D9752A24B81E00535807 /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C281D9B22A24EDEC00535807 /* DeleteBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */; };
+		E3C20D3C0ECC410FB26D722D /* DeleteBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */; };
 		C281D9B42A2501FE00535807 /* MoveBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B32A2501FE00535807 /* MoveBookmarks.swift */; };
 		C281D9B62A2512F900535807 /* FavoriteToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B52A2512F900535807 /* FavoriteToggle.swift */; };
 		C281D9B82A25277A00535807 /* DeleteFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B72A25277A00535807 /* DeleteFolder.swift */; };
@@ -169,11 +162,9 @@
 		C2891D8A2B5186A700C44C37 /* AddFolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28B6E6E28193AE20030B6DD /* AddFolderView.swift */; };
 		C2891D8B2B5186B000C44C37 /* SymbolOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E3899B2A54978E0085D801 /* SymbolOption.swift */; };
 		C2891D8C2B5186BB00C44C37 /* View.swift in Sources */ = {isa = PBXBuildFile; fileRef = C290506E2A12B77100817C48 /* View.swift */; };
-		C2891D8D2B5186C600C44C37 /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C2891D8E2B51919400C44C37 /* reloadAllWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27AF0F82B47C03E00C4D9A4 /* reloadAllWidgets.swift */; };
 		C2891D8F2B5191D600C44C37 /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
 		C2891D902B5191DB00C44C37 /* FolderEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9702A23E32D00535807 /* FolderEntity.swift */; };
-		C2891D912B5191FF00C44C37 /* AddFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B92A2534E100535807 /* AddFolder.swift */; };
 		C2891D922B5192A400C44C37 /* String.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29050762A12B80300817C48 /* String.swift */; };
 		C2891D982B51941000C44C37 /* Linkeeper.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C23EC8EC283E5E71009D0670 /* Linkeeper.xcdatamodeld */; };
 		C28962362C200C100051DE60 /* DraggableFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28962342C200C100051DE60 /* DraggableFolder.swift */; };
@@ -182,13 +173,7 @@
 		C28B6E67281900D70030B6DD /* AddBookmarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28B6E66281900D70030B6DD /* AddBookmarkView.swift */; };
 		C28B6E6928190C120030B6DD /* ColorOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28B6E6828190C120030B6DD /* ColorOption.swift */; };
 		C28B6E6F28193AE20030B6DD /* AddFolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28B6E6E28193AE20030B6DD /* AddFolderView.swift */; };
-		C28D187E2B41A20B0033C979 /* AddBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9742A24B81E00535807 /* AddBookmark.swift */; };
 		C28D187F2B41A20B0033C979 /* LinkeeperBookmarkEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */; };
-		C28D18802B41A20B0033C979 /* DeleteBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */; };
-		C28D18812B41A20B0033C979 /* FavoriteToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B52A2512F900535807 /* FavoriteToggle.swift */; };
-		C28D18822B41A20B0033C979 /* MoveBookmarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B32A2501FE00535807 /* MoveBookmarks.swift */; };
-		C28D18852B41A2100033C979 /* AddFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B92A2534E100535807 /* AddFolder.swift */; };
-		C28D18862B41A2100033C979 /* DeleteFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9B72A25277A00535807 /* DeleteFolder.swift */; };
 		C28D18872B41A2100033C979 /* FolderEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C281D9702A23E32D00535807 /* FolderEntity.swift */; };
 		C28D18882B41A21D0033C979 /* SymbolOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E3899B2A54978E0085D801 /* SymbolOption.swift */; };
 		C28D188A2B425FAE0033C979 /* Bookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = C29641092A56E9A000693284 /* Bookmark.swift */; };
@@ -415,6 +400,7 @@
 		C281D9722A23E8B300535807 /* FoldersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersManager.swift; sourceTree = "<group>"; };
 		C281D9742A24B81E00535807 /* AddBookmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBookmark.swift; sourceTree = "<group>"; };
 		C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteBookmark.swift; sourceTree = "<group>"; };
+		2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteBookmarks.swift; sourceTree = "<group>"; };
 		C281D9B32A2501FE00535807 /* MoveBookmarks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveBookmarks.swift; sourceTree = "<group>"; };
 		C281D9B52A2512F900535807 /* FavoriteToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteToggle.swift; sourceTree = "<group>"; };
 		C281D9B72A25277A00535807 /* DeleteFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteFolder.swift; sourceTree = "<group>"; };
@@ -557,6 +543,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C2D0DE010000000000000001 /* Deprecated Intents */ = {
+			isa = PBXGroup;
+			children = (
+				C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */,
+			);
+			path = "Deprecated Intents";
+			sourceTree = "<group>";
+		};
 		C2052BE02B34688500185D29 /* BookmarksWidget */ = {
 			isa = PBXGroup;
 			children = (
@@ -669,7 +663,7 @@
 				C281D96C2A23D28200535807 /* LinkeeperBookmarkEntity.swift */,
 				C2CB72C33035DE7D008BEEC4 /* OpenBookmarkIntent.swift */,
 				C281D9742A24B81E00535807 /* AddBookmark.swift */,
-				C281D9B12A24EDEC00535807 /* DeleteBookmark.swift */,
+				2116BFDA4AF54E37AB593187 /* DeleteBookmarks.swift */,
 				C281D9B32A2501FE00535807 /* MoveBookmarks.swift */,
 				C281D9B52A2512F900535807 /* FavoriteToggle.swift */,
 			);
@@ -695,6 +689,7 @@
 				C2D0B88C3036E3A700E1D3FD /* LinkeeperIntentDonations.swift */,
 				C266E78C2A25D4A0009CBD96 /* Bookmarks */,
 				C266E78D2A25D4C7009CBD96 /* Folders */,
+				C2D0DE010000000000000001 /* Deprecated Intents */,
 			);
 			path = "App Intents";
 			sourceTree = "<group>";
@@ -1188,21 +1183,15 @@
 				C2052BE62B34688500185D29 /* ConfigurationAppIntent.swift in Sources */,
 				C2052BFE2B34697600185D29 /* BookmarksManager.swift in Sources */,
 				C2052C012B34697600185D29 /* Folder+CoreDataClass.swift in Sources */,
-				C28D18852B41A2100033C979 /* AddFolder.swift in Sources */,
 				C28D18882B41A21D0033C979 /* SymbolOption.swift in Sources */,
 				C2052C092B3469B300185D29 /* Metadata Fetcher.swift in Sources */,
-				C28D187E2B41A20B0033C979 /* AddBookmark.swift in Sources */,
 				C28D188F2B42A59E0033C979 /* BookmarksEntry.swift in Sources */,
 				C2052BFD2B34697600185D29 /* Bookmark+CoreDataProperties.swift in Sources */,
 				C2052C032B34697600185D29 /* DataController.swift in Sources */,
-				C28D18812B41A20B0033C979 /* FavoriteToggle.swift in Sources */,
-				C28D18862B41A2100033C979 /* DeleteFolder.swift in Sources */,
 				C2052BFC2B34697600185D29 /* Bookmark+CoreDataClass.swift in Sources */,
-				C28D18822B41A20B0033C979 /* MoveBookmarks.swift in Sources */,
 				C28D18912B43008B0033C979 /* BookmarkItemView.swift in Sources */,
 				C2EC30CD2EF9A9A700C935AD /* isLiquidGlass.swift in Sources */,
 				C28D18932B43193F0033C979 /* SmallWidgetView.swift in Sources */,
-				C28D18802B41A20B0033C979 /* DeleteBookmark.swift in Sources */,
 				C28D188A2B425FAE0033C979 /* Bookmark.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1228,14 +1217,12 @@
 				C2D0B87A3036C2B700E1D3FD /* SpotlightDestinationKind.swift in Sources */,
 				C2120C472B95EEE8003FEDF2 /* AddBookmarkView.swift in Sources */,
 				C2120C5D2B95EF72003FEDF2 /* Metadata Fetcher.swift in Sources */,
-				C2120C642B95EFCE003FEDF2 /* AddFolder.swift in Sources */,
 				C2CCDC8E2D74794B00D91A08 /* Notifications.swift in Sources */,
 				C236AD7B2C405B31000BE9FE /* isMac.swift in Sources */,
 				C2EC30CF2EF9A9A700C935AD /* isLiquidGlass.swift in Sources */,
 				C2120C572B95EF28003FEDF2 /* DraggableBookmark.swift in Sources */,
 				C2EC30BB2EF9622600C935AD /* Button + glassButtonStyle.swift in Sources */,
 				C2120C5F2B95EF8D003FEDF2 /* AddFolderView.swift in Sources */,
-				C2120C5C2B95EF6A003FEDF2 /* AddBookmark.swift in Sources */,
 				C2120C5A2B95EF57003FEDF2 /* TextEditor.swift in Sources */,
 				C2120C602B95EF94003FEDF2 /* CacheManager.swift in Sources */,
 				C23D41032D72A95E009C17B0 /* Color.swift in Sources */,
@@ -1283,7 +1270,6 @@
 				C2891D902B5191DB00C44C37 /* FolderEntity.swift in Sources */,
 				C2EC30BA2EF9622600C935AD /* Button + glassButtonStyle.swift in Sources */,
 				C2891D8B2B5186B000C44C37 /* SymbolOption.swift in Sources */,
-				C2891D912B5191FF00C44C37 /* AddFolder.swift in Sources */,
 				C2891D892B51869500C44C37 /* AddBookmarkView.swift in Sources */,
 				C2891D922B5192A400C44C37 /* String.swift in Sources */,
 				C23D41022D72A95E009C17B0 /* Color.swift in Sources */,
@@ -1295,7 +1281,6 @@
 				C22645F12D42B99F00DA8873 /* DropExtension.swift in Sources */,
 				C22645F22D42B99F00DA8873 /* BookmarkDropItem.swift in Sources */,
 				C2891D812B51866300C44C37 /* DataController.swift in Sources */,
-				C2891D8D2B5186C600C44C37 /* AddBookmark.swift in Sources */,
 				C2891D832B51866C00C44C37 /* DraggableBookmark.swift in Sources */,
 				C2891D872B51868400C44C37 /* macOS Bridge.swift in Sources */,
 				C2891D7B2B51866300C44C37 /* BookmarksManager.swift in Sources */,
@@ -1310,9 +1295,7 @@
 				C2F100062F10000100ABCDEF /* SpotlightIndexer.swift in Sources */,
 				C2A14A4C2A602549003A5308 /* String.swift in Sources */,
 				C2A14A2E2A601C24003A5308 /* ShareViewController.swift in Sources */,
-				C27BB9CB2B32FF6100ACA0EA /* DeleteBookmark.swift in Sources */,
 				C2A14A472A6024C4003A5308 /* BookmarkDropItem.swift in Sources */,
-				C27BB9CE2B32FF6100ACA0EA /* MoveBookmarks.swift in Sources */,
 				C22268A52B4A7DAF00D88123 /* EditState.swift in Sources */,
 				C2A14A402A602498003A5308 /* Folder+CoreDataProperties.swift in Sources */,
 				C2A14A492A602512003A5308 /* Metadata Fetcher.swift in Sources */,
@@ -1323,7 +1306,6 @@
 				C27AF0FB2B47C0F800C4D9A4 /* reloadAllWidgets.swift in Sources */,
 				C22645F32D42B9A000DA8873 /* FolderDropItem.swift in Sources */,
 				C22645F42D42B9A000DA8873 /* DraggableFolder.swift in Sources */,
-				C27BB9D22B32FF6500ACA0EA /* DeleteFolder.swift in Sources */,
 				C2A14A3E2A602498003A5308 /* BookmarksManager.swift in Sources */,
 				C2A14A3F2A602498003A5308 /* StoreURL Extension.swift in Sources */,
 				C2EC30BD2EF9698200C935AD /* VariableBlurView.swift in Sources */,
@@ -1333,12 +1315,10 @@
 				C21B92972A94A8F4001237DD /* CacheManager.swift in Sources */,
 				C2EC30BC2EF9622600C935AD /* Button + glassButtonStyle.swift in Sources */,
 				C23D41012D72A95E009C17B0 /* Color.swift in Sources */,
-				C27BB9D02B32FF6500ACA0EA /* AddFolder.swift in Sources */,
 				C2A14A4D2A602551003A5308 /* AddFolderView.swift in Sources */,
 				C236AD772C4059FC000BE9FE /* FolderPickerView.swift in Sources */,
 				C22268A32B4A7C6700D88123 /* macOS Bridge.swift in Sources */,
 				C2A14A422A602498003A5308 /* Bookmark+CoreDataClass.swift in Sources */,
-				C27BB9CF2B32FF6100ACA0EA /* FavoriteToggle.swift in Sources */,
 				C2A14A412A602498003A5308 /* Folder+CoreDataClass.swift in Sources */,
 				C27BB9D12B32FF6500ACA0EA /* FolderEntity.swift in Sources */,
 				C2A14A442A6024C4003A5308 /* DraggableBookmark.swift in Sources */,
@@ -1347,7 +1327,6 @@
 				C2A14A432A60249B003A5308 /* Linkeeper.xcdatamodeld in Sources */,
 				C2A14A4E2A602558003A5308 /* SymbolOption.swift in Sources */,
 				C2A14A462A6024C4003A5308 /* DropExtension.swift in Sources */,
-				C27BB9CC2B32FF6100ACA0EA /* AddBookmark.swift in Sources */,
 				C2CCDC902D74794B00D91A08 /* Notifications.swift in Sources */,
 				C2D0B8773036C2B700E1D3FD /* SpotlightDestinationKind.swift in Sources */,
 				C2A14A452A6024C4003A5308 /* DragExtension.swift in Sources */,
@@ -1426,6 +1405,7 @@
 				C24DF57E283E7185003C9692 /* Folder+CoreDataClass.swift in Sources */,
 				C23EC8EE283E5E71009D0670 /* Linkeeper.xcdatamodeld in Sources */,
 				C281D9B22A24EDEC00535807 /* DeleteBookmark.swift in Sources */,
+				E3C20D3C0ECC410FB26D722D /* DeleteBookmarks.swift in Sources */,
 				C2D5A7172BEFAF89002FE87E /* TipRequestView.swift in Sources */,
 				C2EC30D42EFA6D9D00C935AD /* WebViewModel.swift in Sources */,
 				C2EC30D52EFA6D9D00C935AD /* InAppBrowserView.swift in Sources */,
@@ -1531,14 +1511,14 @@
 				INFOPLIST_FILE = BookmarksWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BookmarksWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 3.3;
 				PRODUCT_BUNDLE_IDENTIFIER = org.starlightapps.Linkeeper.BookmarksWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1573,14 +1553,14 @@
 				INFOPLIST_FILE = BookmarksWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = BookmarksWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 3.3;
 				PRODUCT_BUNDLE_IDENTIFIER = org.starlightapps.Linkeeper.BookmarksWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1946,6 +1926,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "LINKEEPER_APP $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6,7";
@@ -1986,6 +1967,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "LINKEEPER_APP $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,6,7";

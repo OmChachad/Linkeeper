@@ -8,6 +8,7 @@ import SwiftUI
 struct SpotlightIntentExecutionModifier: ViewModifier {
     let openBookmark: @MainActor (UUID) -> Void
     let openFolder: @MainActor (UUID) -> Void
+    let showBookmarkSearch: @MainActor (String) -> Void
 
     @ViewBuilder
     func body(content: Content) -> some View {
@@ -19,6 +20,9 @@ struct SpotlightIntentExecutionModifier: ViewModifier {
                 }
                 .onAppIntentExecution(OpenFolderIntent.self) { intent in
                     openFolder(intent.target.id)
+                }
+                .onAppIntentExecution(SearchBookmarksIntent.self) { intent in
+                    showBookmarkSearch(intent.searchTerm)
                 }
         } else {
             content

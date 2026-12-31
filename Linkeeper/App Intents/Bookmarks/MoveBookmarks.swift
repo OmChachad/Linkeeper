@@ -8,7 +8,7 @@
 import Foundation
 import AppIntents
 
-@available(iOS 18.0, macOS 15.0, visionOS 2.0, *)
+@available(iOS 16.0, macOS 13.0, visionOS 1.0, *)
 struct MoveBookmark: AppIntent, PredictableIntent {
     
     // Title of the action in the Shortcuts app
@@ -46,34 +46,49 @@ struct MoveBookmark: AppIntent, PredictableIntent {
         }
     }
     
+    @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<LinkeeperBookmarkEntity> & ProvidesDialog {
-        do {
-            let completionDialog: IntentDialog
+        if !removeFromGroup && folder == nil {
+            try await requestConfirmation(result: .result(dialog: "You have not provided a folder. Continuing will remove this bookmark from its folder."))
+        }
 
-            if removeFromGroup {
-                BookmarksManager.shared.findBookmark(withId: bookmark.id).folder = nil
-                bookmark.folderTitle = nil
-                completionDialog = "Removed \(bookmark.name) from its folder."
-            } else if let folderEntity = folder {
-                let destinationFolder = FoldersManager.shared.findFolder(withId: folderEntity.id)
-                BookmarksManager.shared.findBookmark(withId: bookmark.id).folder = destinationFolder
-                bookmark.folderTitle = folderEntity.title
-                completionDialog = "Moved \(bookmark.name) to \(folderEntity.title)."
-            } else {
-                try await requestConfirmation(result: .result(dialog: "You have not provided a folder. Continuing will remove this bookmark from its folder."))
-                BookmarksManager.shared.findBookmark(withId: bookmark.id).folder = nil
-                bookmark.folderTitle = nil
-                completionDialog = "Removed \(bookmark.name) from its folder."
+        let manager = BookmarksManager.shared
+        guard let storedBookmark = manager.bookmark(withID: bookmark.id) else {
+            throw CustomError.message("The bookmark \"\(bookmark.name)\" no longer exists.")
+        }
+
+        let destinationFolder: Folder?
+        if !removeFromGroup, let folder {
+            guard let storedFolder = FoldersManager.shared.folder(withID: folder.id) else {
+                throw CustomError.message("The selected folder no longer exists.")
             }
-            try BookmarksManager.shared.context.save()
-            await SpotlightIndexer.shared.synchronizeCurrentStore()
-            reloadAllWidgets()
+            destinationFolder = storedFolder
+        } else {
+            destinationFolder = nil
+        }
 
-            return .result(value: bookmark, dialog: completionDialog)
-        
-        } catch let error {
+        let previousFolder = storedBookmark.folder
+        let indexer = SpotlightIndexer.shared
+        indexer.observeCurrentStore()
+
+        storedBookmark.folder = destinationFolder
+        do {
+            try manager.saveContextImmediately()
+        } catch {
+            storedBookmark.folder = previousFolder
             throw error
         }
+        indexer.scheduleBookmarkUpdate(bookmark.id, inFolder: destinationFolder?.id, previousFolderID: previousFolder?.id)
+        reloadAllWidgets()
+
+        var updatedBookmark = bookmark
+        updatedBookmark.folderTitle = destinationFolder?.wrappedTitle
+        let dialog: IntentDialog = if let destinationFolder {
+            "Moved \(updatedBookmark.name) to \(destinationFolder.wrappedTitle)."
+        } else {
+            "Removed \(updatedBookmark.name) from its folder."
+        }
+        return .result(value: updatedBookmark, dialog: dialog)
     }
 }
 
